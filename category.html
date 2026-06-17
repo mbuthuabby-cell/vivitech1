@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivitech Smart Living KE | Shop Categories</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-black: #0a0a0a;
+            --card-black: #121212;
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #AA7C11;
+            --gold-gradient: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
+            --text-light: #ffffff;
+            --text-muted: #b0b0b0;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-name {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: -4px;
+            align-self: center;
+            letter-spacing: 3px;
+        }
+
+        .brand-name {
+            font-size: 26px;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            letter-spacing: 4px;
+            margin-top: -2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .cart-icon-container {
+            position: relative;
+            margin-left: 35px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-icon-container i {
+            font-size: 18px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .cart-icon-container:hover i {
+            color: var(--gold-primary);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--gold-gradient);
+            color: #000;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        .shop-header {
+            padding: 140px 20px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, #12100b 0%, #0a0a0a 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .shop-title {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .shop-title span {
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 16px 20px 16px 45px;
+            background: var(--card-black);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .search-container input:focus {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-primary);
+            font-size: 16px;
+        }
+
+        .shop-container {
+            padding: 60px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+            min-height: 50vh;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--card-black);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: #181818;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-details {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-details h3 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            color: var(--gold-light);
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .btn-add-cart {
+            margin-top: auto;
+            background: transparent;
+            color: var(--gold-primary);
+            border: 1px solid var(--gold-primary);
+            padding: 10px 15px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .btn-add-cart:hover {
+            background: var(--gold-gradient);
+            color: #000;
+            border-color: transparent;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-style: italic;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #070707;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid rgba(212, 175, 55, 0.08);
+            letter-spacing: 1px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links a:not(.cart-icon-container) { display: none; }
+            .shop-title { font-size: 2.2rem; }
+            .product-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+            .product-image { height: 180px; }
+            .product-details h3 { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <div class="logo-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+                <div class="brand-name">Vivitech</div>
+                <div class="brand-sub">Smart Living KE</div>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="category.html" style="color: var(--gold-primary);">Shop All</a>
+                <div class="cart-icon-container" onclick="alert('Checkout feature coming soon. Please order via WhatsApp.')">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="shop-header">
+        <h1 class="shop-title">The Complete <span>Collection</span></h1>
+        
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" onkeyup="filterProducts()" placeholder="Search for items (e.g., Cookware, Rack, Steamer)...">
+        </div>
+    </section>
+
+    <section class="shop-container">
+        <div class="product-grid" id="productGrid">
+            
+            <div class="product-card">
+                <div class="product-image"><img src="14 pc egg steamer.jpg" alt="14 pc Egg Steamer"></div>
+                <div class="product-details">
+                    <h3>14 Pc egg steamer</h3>
+                    <div class="product-price">KES 1,000.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="car jam starter.jpg" alt="Car jam starter"></div>
+                <div class="product-details">
+                    <h3>Car jam starter</h3>
+                    <div class="product-price">KES 5,200.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="sink dish rack.jpg" alt="Single over sink dish rack"></div>
+                <div class="product-details">
+                    <h3>Single over sink dish rack</h3>
+                    <div class="product-price">KES 4,000.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="Die cast iron cookware.jpg" alt="Die Cast iron Cookware"></div>
+                <div class="product-details">
+                    <h3>Die Cast iron Cookware</h3>
+                    <div class="product-price">KES 19,200.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="plastic fruit rack.jpg" alt="Plastic fruit rack"></div>
+                <div class="product-details">
+                    <h3>Plastic fruit rack</h3>
+                    <div class="product-price">KES 1,900.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="5 tier trolley rack.jpg" alt="5 tier Trolley rack"></div>
+                <div class="product-details">
+                    <h3>5 tier Trolley rack</h3>
+                    <div class="product-price">KES 5,000.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="7 layer shoe rack.jpg" alt="7 layer shoe rack"></div>
+                <div class="product-details">
+                    <h3>7 layer shoe rack</h3>
+                    <div class="product-price">KES 850.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="cutlery set.jpg" alt="Cutlery Set"></div>
+                <div class="product-details">
+                    <h3>Cutlery Set</h3>
+                    <div class="product-price">KES 1,800.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="commercial chips cutter.jpg" alt="Commercial chips cutter"></div>
+                <div class="product-details">
+                    <h3>Commercial chips cutter</h3>
+                    <div class="product-price">KES 3,400.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="1.18L stanely cup.jpg" alt="1.18L Stanley cup"></div>
+                <div class="product-details">
+                    <h3>1.18L Stanley cup</h3>
+                    <div class="product-price">KES 1,900.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="toilet machine rack.jpg" alt="Toilet/washing machine rack"></div>
+                <div class="product-details">
+                    <h3>Toilet/washing machine rack</h3>
+                    <div class="product-price">KES 2,400.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="vegetable chopper.jpg" alt="Vegetable chopper"></div>
+                <div class="product-details">
+                    <h3>Vegetable chopper</h3>
+                    <div class="product-price">KES 1,300.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="rotating spicy rack.jpg" alt="Rotating spice rack"></div>
+                <div class="product-details">
+                    <h3>Rotating spice rack</h3>
+                    <div class="product-price">KES 2,240.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="19 pc silicone spoon.jpg" alt="19 pc silicone spoon"></div>
+                <div class="product-details">
+                    <h3>19 pc silicone spoon</h3>
+                    <div class="product-price">KES 2,500.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <!-- Items detected from image lists without custom pricing placeholders -->
+            <div class="product-card">
+                <div class="product-image"><img src="coffee maker.jpg" alt="Coffee Maker"></div>
+                <div class="product-details">
+                    <h3>Coffee Maker</h3>
+                    <div class="product-price">KES 2,950.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="electric fryer.jpg" alt="Electric Fryer"></div>
+                <div class="product-details">
+                    <h3>Electric Fryer</h3>
+                    <div class="product-price">KES 4,800.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="electric lunch box.jpg" alt="electric lunch box"></div>
+                <div class="product-details">
+                    <h3>Electric Lunch box</h3>
+                    <div class="product-price">KES 1,200.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="Hk cookware set 10pcs.jpg" alt="Hk Cookware set 10pcs"></div>
+                <div class="product-details">
+                    <h3>Hk Cookware set 10pcs</h3>
+                    <div class="product-price">KES 8,100.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="22 litre Reki microwave.jpg" alt="22 Litres Reki microwave"></div>
+                <div class="product-details">
+                    <h3>22 Litres Reki microwave</h3>
+                    <div class="product-price">KES 13,500.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="food processor.jpg" alt="Food processor"></div>
+                <div class="product-details">
+                    <h3>Food processor</h3>
+                    <div class="product-price">KES 3,200.00</div>
+                    <button class="btn-add-cart" onclick="addToCart(this)">Add To Cart</button>
+                </div>
+            </div>
+
+            <div id="noResults" class="no-results">
+                No items match your search.
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 VIVITECH SMART LIVING KE. All Rights Reserved. Smart Living Made Easy.</p>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+        
+        function addToCart(button) {
+            cartCount++;
+            document.getElementById('cartBadge').innerText = cartCount;
+            
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fa-solid fa-check"></i> Added';
+            button.style.background = 'var(--gold-gradient)';
+            button.style.color = '#000';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.background = 'transparent';
+                button.style.color = 'var(--gold-primary)';
+            }, 1200);
+        }
+
+        function filterProducts() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('productGrid');
+            const cards = grid.getElementsByClassName('product-card');
+            const noResults = document.getElementById('noResults');
+            let visibleCount = 0;
+
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].querySelector('h3').innerText.toLowerCase();
+                
+                if (title.includes(input)) {
+                    cards[i].style.display = "";
+                    visibleCount++;
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+
+            if (visibleCount === 0) {
+                noResults.style.display = "block";
+            } else {
+                noResults.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

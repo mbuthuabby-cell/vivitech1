@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivitech Smart Living KE | Premium Kitchen Essentials Set</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-black: #0a0a0a;
+            --card-black: #121212;
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #AA7C11;
+            --gold-gradient: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
+            --text-light: #ffffff;
+            --text-muted: #b0b0b0;
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-name {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo-icon {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: -4px;
+            align-self: center;
+            letter-spacing: 3px;
+        }
+
+        .brand-name {
+            font-size: 26px;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--gold-primary);
+            letter-spacing: 4px;
+            margin-top: -2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 20px 60px;
+            position: relative;
+            overflow: hidden;
+            background: #060605;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 80% at 68% 50%, rgba(212,175,55,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 60% at 10% 80%, rgba(212,175,55,0.04) 0%, transparent 50%),
+                radial-gradient(ellipse 100% 100% at 50% -10%, #0f0d08 0%, #060605 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes scanline {
+            0%   { transform: translateY(-100%); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        .hero-scanline {
+            position: absolute;
+            left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(212,175,55,0.25) 30%, rgba(212,175,55,0.5) 50%, rgba(212,175,55,0.25) 70%, transparent 100%);
+            animation: scanline 8s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50%       { transform: translateY(-30px) scale(1.04); }
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-orb-1 {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(212,175,55,0.09) 0%, transparent 70%);
+            right: -100px; top: 50%;
+            transform: translateY(-50%);
+            animation: orbFloat 9s ease-in-out infinite;
+        }
+
+        .hero-orb-2 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%);
+            left: -80px; bottom: 10%;
+            animation: orbFloat 12s ease-in-out infinite 3s;
+        }
+
+        .hero-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateX(-40px);
+            animation: fadeInRight 1.2s forwards cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .hero-eyebrow-line {
+            width: 32px;
+            height: 1px;
+            background: var(--gold-primary);
+        }
+
+        .hero-tagline {
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.05;
+            margin-bottom: 8px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-h1-accent {
+            font-weight: 700;
+            display: block;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero-h1-accent::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -4px;
+            width: 100%; height: 1px;
+            background: var(--gold-gradient);
+            opacity: 0.4;
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin: 28px 0 36px;
+            line-height: 1.75;
+            max-width: 500px;
+            border-left: 2px solid rgba(212,175,55,0.3);
+            padding-left: 18px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 36px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .hero-stat-divider {
+            width: 1px;
+            height: 40px;
+            background: rgba(212,175,55,0.2);
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .badge-box {
+            background: rgba(212, 175, 55, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .badge-box:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .badge-box i {
+            color: var(--gold-primary);
+            font-size: 14px;
+        }
+
+        .badge-box span {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            padding: 16px 30px;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            background: #20ba59;
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: var(--bg-black);
+            padding: 16px 30px;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            opacity: 0;
+            transform: scale(0.93) translateY(20px);
+            animation: fadeInScale 1.5s forwards 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image-frame {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .hero-image-frame::before,
+        .hero-image-frame::after {
+            content: '';
+            position: absolute;
+            width: 28px; height: 28px;
+            border-color: var(--gold-primary);
+            border-style: solid;
+            z-index: 3;
+            transition: all 0.4s ease;
+        }
+
+        .hero-image-frame::before {
+            top: -8px; left: -8px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .hero-image-frame::after {
+            bottom: -8px; right: -8px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .hero-image-frame:hover::before,
+        .hero-image-frame:hover::after {
+            width: 44px; height: 44px;
+        }
+
+        .hero-image-inner {
+            position: relative;
+        }
+
+        .hero-image-inner::before,
+        .hero-image-inner::after {
+            content: '';
+            position: absolute;
+            width: 28px; height: 28px;
+            border-color: rgba(212,175,55,0.4);
+            border-style: solid;
+            z-index: 3;
+            transition: all 0.4s ease;
+        }
+
+        .hero-image-inner::before {
+            top: -8px; right: -8px;
+            border-width: 2px 2px 0 0;
+        }
+
+        .hero-image-inner::after {
+            bottom: -8px; left: -8px;
+            border-width: 0 0 2px 2px;
+        }
+
+        .hero-image-frame:hover .hero-image-inner::before,
+        .hero-image-frame:hover .hero-image-inner::after {
+            width: 44px; height: 44px;
+        }
+
+        .hero-image-glow {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 0 0 1px rgba(212,175,55,0.15),
+                0 30px 80px rgba(0,0,0,0.7),
+                0 0 60px rgba(212,175,55,0.08);
+            transition: var(--transition);
+        }
+
+        .hero-image-glow:hover {
+            box-shadow:
+                0 0 0 1px rgba(212,175,55,0.4),
+                0 40px 100px rgba(0,0,0,0.8),
+                0 0 80px rgba(212,175,55,0.18);
+        }
+
+        .hero-image-glow::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .hero-image-glow:hover::after {
+            opacity: 1;
+        }
+
+        .hero-image-glow img {
+            width: 100%;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-image-glow:hover img {
+            transform: scale(1.06);
+        }
+
+        .hero-image-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(6,6,5,0.88);
+            border: 1px solid rgba(212,175,55,0.35);
+            backdrop-filter: blur(12px);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 4;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInScale 0.8s forwards 1.5s;
+        }
+
+        .hero-image-badge i {
+            color: var(--gold-primary);
+            font-size: 16px;
+        }
+
+        .hero-image-badge-text strong {
+            display: block;
+            font-size: 12px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .hero-image-badge-text span {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .ribbon {
+            background: linear-gradient(90deg, #121212 0%, #1c170d 50%, #121212 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 40px 20px;
+        }
+
+        .ribbon-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .ribbon-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .ribbon-item i {
+            font-size: 28px;
+            color: var(--gold-primary);
+        }
+
+        .ribbon-text h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-light);
+            margin-bottom: 3px;
+        }
+
+        .ribbon-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .products {
+            padding: 120px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .section-title span {
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 70px;
+            letter-spacing: 1px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--card-black);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            padding: 30px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.12);
+        }
+
+        .image-box {
+            width: 100%;
+            height: 280px;
+            background: #181818;
+            margin-bottom: 25px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .image-box img {
+            transform: scale(1.08);
+        }
+
+        .tag {
+            color: var(--gold-primary);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .product-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .product-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .contact {
+            padding: 120px 20px;
+            background: linear-gradient(180deg, #0a0a0a 0%, #12100b 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .contact-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .cta-box {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 4px solid var(--gold-primary);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .cta-box h4 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+        }
+
+        .cta-box a {
+            font-size: 24px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .cta-box a:hover {
+            color: var(--gold-primary);
+        }
+
+        .delivery-notice {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            color: var(--gold-light);
+        }
+
+        .delivery-notice i {
+            font-size: 24px;
+        }
+
+        .contact-form {
+            background: #141414;
+            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-primary);
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            background: #0a0a0a;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 16px;
+            color: #fff;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #070707;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid rgba(212, 175, 55, 0.08);
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero h1 { font-size: 3rem; }
+            .hero-content { transform: translateY(30px); animation: fadeInScale 1.2s forwards; }
+            .button-group { justify-content: center; }
+            .badge-container { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-eyebrow { justify-content: center; }
+            .hero-sub { margin-left: auto; margin-right: auto; }
+            .contact-container { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.3rem; }
+            .hero-stats { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/254734758121" class="floating-wa" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-wrapper">
+                <div class="logo-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+                <div class="brand-name">Vivitech</div>
+                <div class="brand-sub">Smart Living KE</div>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="category.html">Shop Categories</a>
+                <a href="index.html#features">Features</a>
+                <a href="index.html#collection">The Collection</a>
+                <a href="index.html#order">Order Now</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-scanline"></div>
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <div class="hero-eyebrow-line"></div>
+                    <span class="hero-tagline">Everything you need in one place</span>
+                </div>
+
+                <h1>Premium Kitchen
+                    <span class="hero-h1-accent">Essentials Set</span>
+                </h1>
+
+                <p class="hero-sub">Keep your kitchen organised and cooking hassle-free every day. Beautiful matte black designs balanced with organic warmth, constructed for high-performance home culinary mastery.</p>
+
+                <div class="hero-stats" id="features">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">10+</span>
+                        <span class="hero-stat-label">Products</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">100%</span>
+                        <span class="hero-stat-label">Food Grade</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">KE</span>
+                        <span class="hero-stat-label">Nationwide Delivery</span>
+                    </div>
+                </div>
+
+                <div class="badge-container">
+                    <div class="badge-box">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>Food Grade</span>
+                    </div>
+                    <div class="badge-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Heat Resistant</span>
+                    </div>
+                    <div class="badge-box">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Stylish Design</span>
+                    </div>
+                    <div class="badge-box">
+                        <i class="fa-solid fa-hand-sparkles"></i>
+                        <span>Easy To Clean</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <a href="category.html" class="btn-primary">
+                        <i class="fa-solid fa-shop"></i> Browse Categories
+                    </a>
+                    <a href="https://wa.me/254734758121" target="_blank" class="btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper">
+                <div class="hero-image-frame">
+                    <div class="hero-image-inner">
+                        <div class="hero-image-glow">
+                            <img src="blender.jpg" alt="Vivitech Kitchen Essentials Set">
+                            <div class="hero-image-badge">
+                                <i class="fa-solid fa-star"></i>
+                                <div class="hero-image-badge-text">
+                                    <strong>Premium Quality</strong>
+                                    <span>Vivitech Smart Living</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ribbon">
+        <div class="ribbon-grid">
+            <div class="ribbon-item">
+                <i class="fa-solid fa-layer-group"></i>
+                <div class="ribbon-text">
+                    <h4>Complete Set</h4>
+                    <p>All your cooking essentials in one set.</p>
+                </div>
+            </div>
+            <div class="ribbon-item">
+                <i class="fa-solid fa-box"></i>
+                <div class="ribbon-text">
+                    <h4>Keeps You Organised</h4>
+                    <p>Neat storage holder saves space.</p>
+                </div>
+            </div>
+            <div class="ribbon-item">
+                <i class="fa-solid fa-gift"></i>
+                <div class="ribbon-text">
+                    <h4>Perfect Gift</h4>
+                    <p>Ideal for weddings, housewarmings & more.</p>
+                </div>
+            </div>
+            <div class="ribbon-item">
+                <i class="fa-solid fa-hat-chef"></i>
+                <div class="ribbon-text">
+                    <h4>For Every Home Chef</h4>
+                    <p>Make cooking easier and more enjoyable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="collection">
+        <h2 class="section-title">Inside The <span>Masterpiece Set</span></h2>
+        <p class="section-subtitle">Every element refined to bring elite performance to your countertop.</p>
+        
+        <div class="grid">
+            <div class="product-card">
+                <div class="image-box">
+                    <img src="spoons.jpg" alt="Cooking Spoons">
+                </div>
+                <div>
+                    <span class="tag">Ergonomic Grip</span>
+                    <h3>Premium Cooking Spoons</h3>
+                    <p>Non-scratch, heat-resistant dynamic heads perfect for non-stick pots and seamless basting.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-box">
+                    <img src="spatula.jpg" alt="Spatulas">
+                </div>
+                <div>
+                    <span class="tag">Precision Edge</span>
+                    <h3>High-Grade Spatulas</h3>
+                    <p>Flexible structural core designed to glide under items gracefully without destroying texture.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-box">
+                    <img src="tongs.jpg" alt="Tongs">
+                </div>
+                <div>
+                    <span class="tag">Tactile Security</span>
+                    <h3>Heavy Duty Tongs</h3>
+                    <p>Equipped with reactive locking mechanics for absolute stability and master plating control.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-box">
+                    <img src="scissors.jpg" alt="Scissors">
+                </div>
+                <div>
+                    <span class="tag">Shear Strength</span>
+                    <h3>Multi-Purpose Scissors</h3>
+                    <p>Crafted with ultra-sharp edges capable of processing poultry, herbs, and packages seamlessly.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-box">
+                    <img src="knife.jpg" alt="Knife">
+                </div>
+                <div>
+                    <span class="tag">Razor Balanced</span>
+                    <h3>Signature Kitchen Knife</h3>
+                    <p>High-carbon premium edge weighted meticulously to minimize fatigue and maximize efficiency.</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-box">
+                    <img src="insulation cups.jpg" alt="Storage Holder & Insulation Cups">
+                </div>
+                <div>
+                    <span class="tag">Smart Living</span>
+                    <h3>Storage Holder & Insulation Cups</h3>
+                    <p>Dual-compartment sleek obsidian desktop setup alongside advanced thermal insulation containers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="order">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Secure Your <span>Vivitech Set</span> Today</h2>
+                <p>Elevate your cooking landscape or give the ultimate premium gift to a loved one. Get in touch with our team via our fast concierge system.</p>
+                
+                <div class="cta-box">
+                    <h4>DM OR WHATSAPP TO ORDER</h4>
+                    <a href="https://wa.me/254734758121" target="_blank">
+                        <i class="fab fa-whatsapp" style="color: #25D366;"></i> 0734 758 121
+                    </a>
+                </div>
+
+                <div class="delivery-notice">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <div>
+                        <strong>Fast & Reliable Delivery</strong>
+                        <p style="margin: 2px 0 0; font-size: 13px; color: var(--text-muted)">Across Kenya</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Form received! Vivitech KE will contact you shortly.');">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" required placeholder="e.g. Jane Mwangi">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="e.g. 0712 345 678">
+                </div>
+                <div class="form-group">
+                    <label for="msg">Delivery Address / Special Notes</label>
+                    <textarea id="msg" rows="4" placeholder="Enter your delivery preferences here..."></textarea>
+                </div>
+                <button type="submit" class="btn-whatsapp" style="background: var(--gold-gradient); color: #000;">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Order Request
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 VIVITECH SMART LIVING KE. All Rights Reserved. Smart Living Made Easy.</p>
+    </footer>
+
+</body>
+</html>
